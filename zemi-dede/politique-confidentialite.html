@@ -27,8 +27,8 @@
             <span class="doc-eyebrow">Document légal</span>
             <h1 class="doc-title">Politique de confidentialité</h1>
             <div class="doc-meta">
-                <span><strong>Dernière mise à jour :</strong> 20 novembre 2026</span>
-                <span><strong>Version :</strong> 1.0</span>
+                <span><strong>Dernière mise à jour :</strong> 28 novembre 2026</span>
+                <span><strong>Version :</strong> 1.1</span>
                 <span><strong>Applicable à :</strong> Zemi Dede (Android)</span>
             </div>
             <p class="doc-intro">Zemi Dede est un jeu de zémidjan à Cotonou. Cette politique explique quelles données le jeu utilise, pourquoi, et comment les refuser. Une question : <a href="mailto:okpanou2@gmail.com">okpanou2@gmail.com</a>.</p>
@@ -49,8 +49,10 @@
                         <li>Votre progression (missions, argent du jeu, moto, réglages)</li>
                         <li>Le pseudo que vous choisissez pour le jeu en réseau local</li>
                     </ul>
+                    <h3>Identifiant de boutique</h3>
+                    <p>Pour vous rendre vos achats, même après avoir désinstallé puis réinstallé le jeu, Zemi Dede calcule un identifiant de boutique à partir de l'identifiant Android de votre téléphone (propre à notre application). Cet identifiant est une empreinte chiffrée (SHA-256) : l'identifiant de l'appareil lui-même n'est jamais envoyé, et il ne permet pas de vous suivre dans d'autres applications. Il est affiché dans <em>Réglages › Langue</em> sous le nom « Identifiant d'assistance ».</p>
                     <h3>Statistiques et rapports de plantage (facultatifs)</h3>
-                    <table class="doc-table"><thead><tr><th>Donnée</th><th>Finalité</th></tr></thead><tbody><tr><td>Événements de jeu anonymes (partie lancée, mission terminée, qualité graphique choisie, images par seconde)</td><td>Comprendre ce qui plaît et ce qui rame, pour améliorer le jeu</td></tr><tr><td>Rapport de plantage : appareil, version d'Android, version du jeu, trace de l'erreur</td><td>Corriger les bugs</td></tr><tr><td>Identifiant d'installation aléatoire généré par Firebase</td><td>Compter les joueurs sans savoir qui ils sont</td></tr></tbody></table>
+                    <table class="doc-table"><thead><tr><th>Donnée</th><th>Finalité</th></tr></thead><tbody><tr><td>Événements de jeu anonymes : partie lancée (avec la qualité graphique choisie), achat ouvert, achat livré</td><td>Comprendre comment le jeu est utilisé, pour l'améliorer</td></tr><tr><td>Rapport de plantage : appareil, version d'Android, version du jeu, trace de l'erreur</td><td>Corriger les bugs</td></tr><tr><td>Identifiant d'installation aléatoire généré par Firebase</td><td>Compter les joueurs sans savoir qui ils sont</td></tr></tbody></table>
                     <div class="callout callout-info"><span class="callout-icon">ℹ️</span><p>Zemi Dede ne collecte ni votre nom, ni votre position réelle, ni vos contacts, ni vos photos, ni le micro. Il n'affiche aucune publicité et n'utilise pas l'identifiant publicitaire. Sans les services Google (téléphones Huawei, par exemple), le jeu fonctionne normalement et n'envoie rien.</p></div>
 
                 </section>
@@ -68,7 +70,7 @@
                     <ul>
                         <li><strong>Votre consentement</strong> pour les statistiques : vous pouvez les couper à tout moment dans <em>Réglages › Statistiques anonymes</em></li>
                         <li><strong>Notre intérêt légitime</strong> à corriger les plantages et à sécuriser le jeu</li>
-                        <li><strong>L'exécution du contrat</strong> pour les achats intégrés, s'il y en a un jour (paiement par Stripe)</li>
+                        <li><strong>L'exécution du contrat</strong> pour les achats intégrés (paiement par Stripe) et leur restitution</li>
                     </ul>
 
                 </section>
@@ -77,7 +79,7 @@
                     <span class="section-num">04</span>
                     <h2>Partage avec des tiers</h2>
                     <p>Zemi Dede ne vend, ne loue et ne partage jamais vos données à des fins commerciales ou publicitaires.</p>
-                    <table class="doc-table"><thead><tr><th>Service</th><th>Ce qui lui est envoyé</th><th>Quand</th></tr></thead><tbody><tr><td>Google Firebase Analytics et Crashlytics (Google LLC)</td><td>Événements de jeu anonymes et rapports de plantage</td><td>Si les statistiques sont activées et que les services Google sont présents</td></tr><tr><td>Google Play (Google LLC)</td><td>Ce qu'il faut pour proposer une mise à jour</td><td>Au lancement, si le jeu vient du Play Store</td></tr><tr><td>Stripe (Stripe, Inc.)</td><td>Votre paiement : carte ou autre moyen saisi sur la page de Stripe, montant, e-mail de reçu</td><td>Seulement si vous faites un achat</td></tr><tr><td>Google Firebase Cloud Functions (Google LLC)</td><td>Identifiant d'installation et produit acheté, pour créer le paiement et livrer l'achat</td><td>Seulement si vous faites un achat</td></tr><tr><td>Autres joueurs du même Wi-Fi</td><td>Votre pseudo, la couleur de votre moto et votre position dans le jeu</td><td>Seulement pendant une partie en réseau local que vous avez lancée ou rejointe</td></tr></tbody></table>
+                    <table class="doc-table"><thead><tr><th>Service</th><th>Ce qui lui est envoyé</th><th>Quand</th></tr></thead><tbody><tr><td>Google Firebase Analytics et Crashlytics (Google LLC)</td><td>Événements de jeu anonymes et rapports de plantage</td><td>Si les statistiques sont activées et que les services Google sont présents</td></tr><tr><td>Google Play (Google LLC)</td><td>Ce qu'il faut pour proposer une mise à jour</td><td>Au lancement, si le jeu vient du Play Store</td></tr><tr><td>Stripe (Stripe, Inc.)</td><td>Votre paiement : carte ou autre moyen saisi dans la fenêtre de paiement de Stripe, montant, e-mail de reçu</td><td>Seulement si vous faites un achat</td></tr><tr><td>Google Firebase Cloud Functions et Firestore (Google LLC)</td><td>Identifiant de boutique, produits achetés et objets possédés, pour créer le paiement, livrer l'achat et vous le rendre après une réinstallation</td><td>Quand vous ouvrez la boutique ou faites un achat</td></tr><tr><td>Autres joueurs du même Wi-Fi</td><td>Votre pseudo, la couleur de votre moto et votre position dans le jeu</td><td>Seulement pendant une partie en réseau local que vous avez lancée ou rejointe</td></tr></tbody></table>
                     <p>Le jeu en réseau local passe directement d'un téléphone à l'autre sur votre Wi-Fi : aucun serveur à nous ne reçoit ces échanges.</p>
                     <div class="callout callout-warning"><span class="callout-icon">⚠️</span><p>Nous pouvons divulguer des données si la loi l'exige, notamment en réponse à une demande judiciaire valide.</p></div>
 
@@ -86,7 +88,7 @@
                 <section id="paiements">
                     <span class="section-num">05</span>
                     <h2>Achats intégrés</h2>
-                    <p>Le jeu est gratuit. Si des achats intégrés sont proposés plus tard, le paiement se fait sur une page sécurisée de Stripe, prestataire de paiement certifié PCI-DSS. Nous ne recevons jamais votre numéro de carte ni vos coordonnées bancaires : notre serveur (Firebase Cloud Functions) reçoit seulement de Stripe la confirmation du paiement, le produit acheté et le montant, pour vous livrer l'achat. Stripe conserve les données de paiement selon sa propre politique de confidentialité.</p>
+                    <p>Le jeu est gratuit. Il propose des achats intégrés facultatifs : packs de FCFA du jeu, objets d'apparence (peinture, fanion, haut) et dons de soutien. Le paiement se fait dans la fenêtre sécurisée de Stripe, prestataire certifié PCI-DSS (sur ordinateur : une page Stripe dans le navigateur). Nous ne recevons jamais votre numéro de carte ni vos coordonnées bancaires : notre serveur (Firebase Cloud Functions) reçoit seulement de Stripe la confirmation du paiement, le produit et le montant. Il garde la liste des objets que vous possédez, rattachée à votre identifiant de boutique, pour vous les rendre après une réinstallation. Stripe conserve les données de paiement selon sa propre politique de confidentialité.</p>
 
                 </section>
 
@@ -101,7 +103,7 @@
                 <section id="conservation">
                     <span class="section-num">07</span>
                     <h2>Durée de conservation</h2>
-                    <p>Les statistiques Firebase sont conservées au plus 14 mois, puis effacées automatiquement. Les rapports de plantage sont conservés 90 jours. Votre progression reste sur votre téléphone jusqu'à ce que vous désinstalliez le jeu.</p>
+                    <p>Les statistiques Firebase sont conservées au plus 14 mois, puis effacées automatiquement. Les rapports de plantage sont conservés 90 jours. Votre progression reste sur votre téléphone jusqu'à ce que vous désinstalliez le jeu. La liste de vos achats est gardée tant que le jeu est disponible, pour pouvoir vous les rendre, ou jusqu'à ce que vous demandiez sa suppression.</p>
                     <p>Voir <a href="suppression-donnees.html">comment supprimer vos données</a>.</p>
 
                 </section>
