@@ -221,28 +221,103 @@ doc("suppression-donnees.html", "Suppression des données — Zemi Dede", "Suppr
          p("Nous ne conservons aucune copie de vos données après suppression, sauf si la loi nous y oblige. Sans demande de votre part, les statistiques sont effacées automatiquement après 14 mois.")),
     ])
 
-# ── Accueil ─────────────────────────────────────────────────────────────────
-cards = [
-    ("politique-confidentialite.html", "Politique de confidentialité", "Quelles données le jeu utilise, comment les refuser, et vos droits."),
-    ("conditions-utilisation.html", "Conditions d'utilisation", "Les règles du jeu : licence, achats, jeu en réseau, responsabilité."),
-    ("suppression-donnees.html", "Suppression des données", "Effacer votre progression et les statistiques anonymes."),
-    (f"mailto:{MAIL}", "Contact", f"Une question, un bug ou une faille à signaler : {MAIL}"),
-]
-grid = "".join(f"""
-            <a class="hub-card" href="{h}">
-                <h2>{t}</h2>
-                <p>{d}</p>
-            </a>""" for h, t, d in cards)
-(DIR / "index.html").write_text(head("Zemi Dede — documents", "Zemi Dede : jeu de zémidjan à Cotonou. Confidentialité, conditions d'utilisation et suppression des données.") + topbar() + f"""
-        <section class="hub-hero">
-            <img src="./assets/icon-192.png" alt="Icône de Zemi Dede" />
+# ── Accueil : page de téléchargement ────────────────────────────────────────
+# Nouvelle version : publier l'APK signé dans une « release » de ce dépôt, puis changer VERSION, POIDS et SHA256.
+VERSION = "1.1.0"
+POIDS = "247 Mo"
+SHA256 = "112bd8f85faa852d52c2de2202091c3bfe73e931a37df1828276404c4bde6108"
+SITE = "https://gilles-kpn.github.io/byebye/zemi-dede/"
+PLAY = "https://play.google.com/store/apps/details?id=com.gillesj.zemidede"
+APK = f"https://github.com/Gilles-kpn/byebye/releases/download/zemi-dede-v{VERSION}/ZemiDede-{VERSION}.apk"
+DESC = "Deviens zémidjan à Cotonou. Jeu Android gratuit et sans publicité, sur Google Play ou à télécharger directement (APK)."
+liens = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+(DIR / "index.html").write_text(f"""<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zemi Dede : le jeu de zémidjan à Cotonou</title>
+    <meta name="description" content="{DESC}" />
+    <meta name="theme-color" content="#0f1015" />
+    <meta property="og:title" content="Zemi Dede, conduis-moi doucement" />
+    <meta property="og:description" content="{DESC}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{SITE}" />
+    <meta property="og:image" content="{SITE}assets/accueil/partage.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/accueil.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png" />
+</head>
+<body>
+    <header class="hero">
+        <picture>
+            <source media="(max-width: 760px)" srcset="./assets/accueil/hero-mobile.jpg" />
+            <img class="hero-img" src="./assets/accueil/hero-large.jpg" alt="Un zémidjan en jaune roule sur un boulevard de Cotonou au coucher du soleil" />
+        </picture>
+        <div class="hero-txt">
+            <h1>Zemi Dede</h1>
+            <div class="drapeau" aria-hidden="true"></div>
+            <p class="slogan">Conduis-moi doucement</p>
+            <p class="pitch">Prends la moto, charge tes clients et traverse Cotonou en zémidjan.</p>
+            <div class="boutons">
+                <a class="btn plein" href="{PLAY}">Installer depuis Google Play</a>
+                <a class="btn" href="{APK}">Télécharger l'APK <small>{POIDS}</small></a>
+            </div>
+            <p class="note">Gratuit, sans publicité. Android 7 ou plus récent, 64 bits.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="duo">
+            <img src="./assets/accueil/histoire.jpg" width="1200" height="675" loading="lazy" alt="Maman Chantal, vendeuse d'oranges, parle au joueur dans la rue" />
             <div>
-                <h1>Zemi Dede</h1>
-                <p>Conduis-moi doucement. Prends la moto, charge tes clients et traverse Cotonou en zémidjan, seul ou à plusieurs sur le même Wi-Fi.</p>
+                <h2>Une histoire en 4 chapitres</h2>
+                <p>Des personnages doublés en français, avec l'accent de chez nous. Tu arrives avec un papier à la main ; la ville fait le reste.</p>
             </div>
         </section>
+        <section class="duo inverse">
+            <img src="./assets/accueil/ville.jpg" width="1200" height="675" loading="lazy" alt="La cathédrale de Cotonou, à rayures rouges et blanches, au milieu des immeubles" />
+            <div>
+                <h2>Cotonou, en vrai</h2>
+                <p>La cathédrale, la mosquée de Zongo, le Palais de la Marina, la gare : roule dans des rues que tu connais.</p>
+            </div>
+        </section>
+        <section class="trio" aria-label="La vie d'un zem">
+            <figure><img src="./assets/accueil/clients.jpg" width="640" height="360" loading="lazy" alt="Le zem transporte un client, itinéraire affiché sur la route" /><figcaption><b>Des clients</b> à emmener, une course et un pourboire à encaisser.</figcaption></figure>
+            <figure><img src="./assets/accueil/police.jpg" width="640" height="360" loading="lazy" alt="Message à l'écran : police, arrête-toi sur le côté" /><figcaption><b>La police</b>, si tu grilles un feu rouge.</figcaption></figure>
+            <figure><img src="./assets/accueil/nuit.jpg" width="640" height="360" loading="lazy" alt="Le zem roule de nuit devant des boutiques" /><figcaption><b>La nuit</b>, la pluie et l'harmattan.</figcaption></figure>
+        </section>
 
-        <main class="hub-grid">{grid}
-        </main>
-""" + footer(), encoding="utf-8")
+        <section class="apk" id="apk">
+            <div>
+                <h2>Pas de Play Store ?</h2>
+                <p>Installe le jeu directement avec le fichier APK. C'est la version {VERSION} officielle, signée par Zemi Dede.</p>
+                <a class="btn plein" href="{APK}">Télécharger l'APK <small>{POIDS}</small></a>
+                <p class="note">Le fichier est lourd : passe en Wi-Fi si tu peux.</p>
+            </div>
+            <ol>
+                <li><b>Télécharge</b> le fichier depuis ton téléphone.</li>
+                <li><b>Ouvre-le</b> depuis les notifications ou le dossier Téléchargements.</li>
+                <li><b>Autorise l'installation</b> si Android le demande, seulement pour ton navigateur. Tu pourras retirer cette autorisation après.</li>
+                <li><b>Appuie sur Installer</b>, puis lance Zemi Dede.</li>
+            </ol>
+            <div class="savoir">
+                <p><b>Mises à jour :</b> l'APK ne se met pas à jour tout seul. Reviens sur cette page pour prendre la nouvelle version.</p>
+                <p><b>Déjà installé depuis Google Play ?</b> Reste sur Google Play. Changer de version peut obliger à désinstaller le jeu, ce qui efface ta partie.</p>
+                <details><summary>Vérifier le fichier (SHA-256)</summary><code>{SHA256}</code></details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sur une vraie moto : casque, prudence et respect du code de la route.</p>
+        <nav aria-label="Documents">{liens}<a href="mailto:{MAIL}">Contact</a></nav>
+        <p>© 2026 Zemi Dede</p>
+    </footer>
+</body>
+</html>
+""", encoding="utf-8")
 print("ok")
