@@ -223,9 +223,9 @@ doc("suppression-donnees.html", "Suppression des données — Zemi Dede", "Suppr
 
 # ── Accueil : page de téléchargement ────────────────────────────────────────
 # Nouvelle version : publier l'APK signé dans une « release » de ce dépôt, puis changer VERSION, POIDS et SHA256.
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 POIDS = "247 Mo"
-SHA256 = "112bd8f85faa852d52c2de2202091c3bfe73e931a37df1828276404c4bde6108"
+SHA256 = "2b1f11aa7e07f1859af7dd9efaab40401bc6eadd5030930d394b3e1334302ff6"
 SITE = "https://gilles-kpn.github.io/byebye/zemi-dede/"
 PLAY = "https://play.google.com/store/apps/details?id=com.gillesj.zemidede"
 APK = f"https://github.com/Gilles-kpn/byebye/releases/download/zemi-dede-v{VERSION}/ZemiDede-{VERSION}.apk"
